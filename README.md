@@ -15,14 +15,13 @@ This is an original implementation inspired by the general idea of webcam hand t
 
 ## Setup on Windows
 
-Use Python 3.10-3.12. Open PowerShell in this folder and run:
+Use Python 3.13. Open PowerShell in this folder and run:
 
 ```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-streamlit run streamlit_app.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
 The first launch downloads the official MediaPipe hand landmark model into `models/`. Open the local URL shown in the terminal and allow camera access in your browser. Use the app's **Start** and **Stop** controls to manage the camera. To use the standalone OpenCV window instead, run `python main.py --camera 0`.
@@ -34,7 +33,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-streamlit run streamlit_app.py
+python -m streamlit run streamlit_app.py
 ```
 
 For the standalone OpenCV window, run `python main.py`.
