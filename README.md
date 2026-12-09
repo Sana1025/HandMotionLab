@@ -52,9 +52,10 @@ The pose labels come from simple rules, not a gesture-trained classifier. Lighti
 
 ```text
 HandMotionLab/
-��� main.py             # Camera loop, model loading, drawing, and CLI
-��� requirements.txt    # Python dependencies
-��� README.md           # Setup and project notes
+|-- main.py             # Camera loop, model loading, drawing, and CLI
+|-- streamlit_app.py    # Interactive browser interface
+|-- requirements.txt    # Python dependencies
+`-- README.md           # Setup and project notes
 ```
 
 ## Next improvements
