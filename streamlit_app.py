@@ -16,6 +16,11 @@ from streamlit_webrtc import webrtc_streamer
 from main import HandMemory, MODEL_PATH, PALETTE, draw_hand, get_model, open_detector
 
 
+def subject_side_from_mirrored_input(label: str) -> str:
+    """Convert MediaPipe's label back after the frame was mirrored for selfie view."""
+    return {"Left": "Right", "Right": "Left"}.get(label, label)
+
+
 class LiveHandProcessor:
     """Own a detector and per-hand display state for one browser session."""
 
@@ -55,7 +60,9 @@ class LiveHandProcessor:
                 visible.add(hand_id)
                 memory = self.hands.setdefault(hand_id, HandMemory())
                 smoothed, pose = memory.update(points, (height, width), self.smoothing)
-                side = result.handedness[index][0].category_name
+                # The selfie preview is flipped before inference. MediaPipe reverses
+                # handedness for horizontally mirrored inputs, so restore subject side.
+                side = subject_side_from_mirrored_input(result.handedness[index][0].category_name)
                 if not self.show_trail:
                     memory.fingertip_trail.clear()
                 draw_hand(image, smoothed, side, pose, memory, PALETTE[hand_id % len(PALETTE)])
