@@ -70,8 +70,8 @@ class LiveHandProcessor:
             return av.VideoFrame.from_ndarray(image, format="bgr24")
 
 
-st.set_page_config(page_title="HandMotion Lab", page_icon="???", layout="wide")
-st.title("??? HandMotion Lab")
+st.set_page_config(page_title="HandMotion Lab", layout="wide")
+st.title("HandMotion Lab")
 st.caption("Real-time hand landmarks, pose labels, and fingertip motion trail")
 
 with st.sidebar:
@@ -79,7 +79,7 @@ with st.sidebar:
     smoothing = st.slider("Motion smoothing", 0.35, 0.90, 0.62, 0.05,
                           help="Higher values follow new hand positions faster; lower values look steadier.")
     show_trail = st.toggle("Show fingertip trail", value=True)
-    st.markdown("**Recognized poses:** Open palm � Fist � Peace � Point")
+    st.markdown("**Recognized poses:** Open palm | Fist | Peace | Point")
 
 st.markdown("Start the camera below. Hold your hand in view and try the poses listed in the sidebar.")
 st.info("Allow camera access when your browser asks. If you run this on your own computer, video frames are processed locally. A remotely hosted app processes frames on its server.")
